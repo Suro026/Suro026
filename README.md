@@ -30,14 +30,6 @@ const surajit = {
 };
 ```
 
-<div align="center">
-
-## ⟁ The Sigil · Core Arts
-
-<img src="assets/sigil.svg" width="720" alt="Sigil" />
-
-</div>
-
 ## ✦ The Spell Book
 
 <div align="center">
