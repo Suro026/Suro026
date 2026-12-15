@@ -6,6 +6,12 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3500&pause=900&color=2DD4BF&center=true&vCenter=true&multiline=true&width=800&height=90&lines=Building+AI+%2F+ML+systems+that+actually+ship;Designing+interfaces+that+feel+right;Turning+ambitious+ideas+into+real+products" alt="Typing animation" />
 </a>
 
+<br/>
+
+[![Profile Views](https://komarev.com/ghpvc/?username=Suro026&style=for-the-badge&color=2DD4BF&label=PROFILE+VIEWS)](https://github.com/Suro026)
+![Status](https://img.shields.io/badge/status-building-2DD4BF?style=for-the-badge)
+![Open to Collab](https://img.shields.io/badge/open%20to-collaborate-0f2027?style=for-the-badge)
+
 </div>
 
 ---
@@ -93,6 +99,28 @@ Backend architecture, production-ready AI/ML systems, deployment, scalable datab
 
 ---
 
+## 📈 Contribution Universe
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Suro026/Suro026/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Suro026/Suro026/output/github-contribution-grid-snake.svg" />
+  <img alt="Animated contribution snake" src="https://raw.githubusercontent.com/Suro026/Suro026/output/github-contribution-grid-snake-dark.svg" />
+</picture>
+
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Suro026&theme=tokyo-night&hide_border=true&area=true&line=2DD4BF&point=ffffff&custom_title=Contributions%20Over%20Time" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Suro026&theme=github-light&hide_border=true&area=true&line=0f2027&point=2DD4BF&custom_title=Contributions%20Over%20Time" />
+  <img alt="Contribution activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=Suro026&theme=tokyo-night&hide_border=true&area=true&line=2DD4BF&point=ffffff&custom_title=Contributions%20Over%20Time" />
+</picture>
+
+</div>
+
+---
+
 ## 📊 GitHub Stats
 
 <div align="center">
@@ -101,8 +129,6 @@ Backend architecture, production-ready AI/ML systems, deployment, scalable datab
 <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Suro026&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
 <br/>
 <img src="https://streak-stats.demolab.com/?user=Suro026&theme=tokyonight&hide_border=true" alt="GitHub streak" />
-<br/><br/>
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Suro026&theme=tokyo-night&hide_border=true&area=true" alt="Activity graph" />
 
 </div>
 
@@ -146,7 +172,5 @@ Backend architecture, production-ready AI/ML systems, deployment, scalable datab
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" alt="Footer" />
-
-<img src="https://komarev.com/ghpvc/?username=Suro026&style=flat-square&color=2DD4BF" alt="Profile views" />
 
 </div>
