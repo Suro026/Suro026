@@ -64,12 +64,7 @@ const surajit = {
 
 ## ✦ The Record · GitHub
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Suro026&show_icons=true&include_all_commits=true&count_private=true&bg_color=05060D&title_color=FFC75F&text_color=FFE7B0&icon_color=FF7A18&border_color=FFC75F" alt="GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Suro026&layout=compact&bg_color=05060D&title_color=FFC75F&text_color=FFE7B0&border_color=FFC75F" alt="Top languages" />
-
-<br/><br/>
-
-<img src="https://streak-stats.demolab.com/?user=Suro026&background=05060D&ring=FFC75F&fire=FF7A18&currStreakLabel=FFE29A&sideLabels=FFC75F&sideNums=FFE7B0&dates=B88A3E&border=FFC75F" alt="GitHub streak" />
+<img src="assets/stats.svg" width="820" alt="GitHub record: contributions, streaks and languages" />
 
 <br/><br/>
 

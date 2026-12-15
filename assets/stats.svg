@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="0%" r="95%">
+      <stop offset="0" stop-color="#1B2A4A"/>
+      <stop offset="0.6" stop-color="#0A0F1E"/>
+      <stop offset="1" stop-color="#05060D"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFE29A"/>
+      <stop offset="1" stop-color="#FF7A18"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .panel { fill: #070A14; stroke: #FFC75F; stroke-width: 1; stroke-opacity: 0.6; }
+    .title { font-family: Consolas, 'Courier New', monospace; font-size: 13px; fill: #B88A3E; letter-spacing: 2px; }
+    .big { font-family: 'Segoe UI', Arial, sans-serif; font-size: 52px; font-weight: 800; fill: #FFF4D0; text-anchor: middle; }
+    .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; fill: #FFE7B0; text-anchor: middle; }
+    .sub { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #B88A3E; text-anchor: middle; }
+    .track { fill: none; stroke: #1E2A44; stroke-width: 9; }
+    .arc { fill: none; stroke: url(#gold); stroke-width: 9; stroke-linecap: round; filter: url(#glow); stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transform: rotate(-90deg); transform-origin: 450px 130px; animation: fill 2.2s ease-out 0.4s forwards; }
+    .fade { opacity: 0; animation: up 0.9s ease-out forwards; }
+    .f1 { animation-delay: 0.2s; }
+    .f2 { animation-delay: 0.5s; }
+    .f3 { animation-delay: 0.8s; }
+    .seg { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: grow 1.2s ease-out forwards; }
+    .legend { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #FFE7B0; opacity: 0; animation: up 0.9s ease-out 1.6s forwards; }
+    .spark { fill: #FFE29A; animation: twinkle 2.8s ease-in-out infinite; }
+    .caret { fill: #FFC75F; animation: blink 1s steps(2, start) infinite; }
+    @keyframes fill { to { stroke-dashoffset: 23.3; } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+    @keyframes blink { to { visibility: hidden; } }
+  </style>
+
+  <rect width="900" height="380" rx="18" fill="url(#bg)"/>
+  <text x="40" y="30" class="title">// github.record()<tspan class="caret"> _</tspan></text>
+
+  <!-- left: total contributions -->
+  <rect class="panel" x="40" y="44" width="250" height="170" rx="14"/>
+  <g class="fade f1">
+    <text x="165" y="128" class="big">970</text>
+    <text x="165" y="162" class="lbl">Total Contributions</text>
+    <text x="165" y="186" class="sub">Jul 22, 2024 → Present</text>
+  </g>
+
+  <!-- middle: current streak ring -->
+  <rect class="panel" x="325" y="44" width="250" height="170" rx="14"/>
+  <circle class="track" cx="450" cy="130" r="52"/>
+  <circle class="arc" cx="450" cy="130" r="52"/>
+  <g class="fade f2">
+    <text x="450" y="142" class="big" style="font-size:42px">13</text>
+    <text x="450" y="200" class="lbl">Current Streak</text>
+    <text x="450" y="0" class="sub" transform="translate(450,202)">Dec 3 – Dec 15</text>
+  </g>
+
+  <!-- right: longest streak -->
+  <rect class="panel" x="610" y="44" width="250" height="170" rx="14"/>
+  <g class="fade f3">
+    <text x="735" y="128" class="big">14</text>
+    <text x="735" y="162" class="lbl">Longest Streak</text>
+    <text x="735" y="186" class="sub">Sep 21 – Oct 4</text>
+  </g>
+
+  <!-- languages -->
+  <text x="40" y="250" class="title">MOST USED LANGUAGES</text>
+  <rect x="40" y="262" width="820" height="14" rx="7" fill="#0E1424"/>
+  <rect class="seg" x="40" y="262" width="358.2" height="14" fill="#FFC75F" style="animation-delay:0.1s"/>
+  <rect class="seg" x="398.2" y="262" width="233.9" height="14" fill="#FF7A18" style="animation-delay:0.25s"/>
+  <rect class="seg" x="632.1" y="262" width="123.2" height="14" fill="#FFE29A" style="animation-delay:0.4s"/>
+  <rect class="seg" x="755.3" y="262" width="53.1" height="14" fill="#B88A3E" style="animation-delay:0.55s"/>
+  <rect class="seg" x="808.4" y="262" width="34.6" height="14" fill="#FFB13B" style="animation-delay:0.7s"/>
+  <rect class="seg" x="843" y="262" width="16.9" height="14" fill="#FF5A1F" style="animation-delay:0.85s"/>
+
+  <g class="legend">
+    <circle cx="46" cy="302" r="5" fill="#FFC75F"/><text x="58" y="306">JavaScript 43.68%</text>
+    <circle cx="182.7" cy="302" r="5" fill="#FF7A18"/><text x="194.7" y="306">TypeScript 28.52%</text>
+    <circle cx="319.4" cy="302" r="5" fill="#FFE29A"/><text x="331.4" y="306">Python 15.03%</text>
+    <circle cx="456.1" cy="302" r="5" fill="#B88A3E"/><text x="468.1" y="306">CSS 6.48%</text>
+    <circle cx="592.8" cy="302" r="5" fill="#FFB13B"/><text x="604.8" y="306">HTML 4.22%</text>
+    <circle cx="729.5" cy="302" r="5" fill="#FF5A1F"/><text x="741.5" y="306">Java 2.06%</text>
+  </g>
+
+  <circle class="spark" cx="870" cy="20" r="1.4" style="animation-delay:0s"/>
+  <circle class="spark" cx="20" cy="360" r="1.2" style="animation-delay:1.1s"/>
+  <circle class="spark" cx="880" cy="350" r="1.4" style="animation-delay:2s"/>
+</svg>
