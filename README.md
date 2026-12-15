@@ -1,28 +1,152 @@
-# 💫 About Me:
-🔭 **I’m currently working on**<br><br>PlanSphere, Durgazoid, Delta (an ML-powered real-world mileage and trip fare prediction system), and a freelancer project-delivery platform. I’m also building an independent open-source QR catalog tool while working as a UI/UX & Graphic Design Intern at GROO Agri.<br><br>👯 **I’m looking to collaborate on**<br><br>AI/ML applications, SaaS products, open-source tools, IoT systems, developer platforms, and innovative projects that solve real-world problems.<br><br>🤝 **I’m looking for help with**<br><br>Backend architecture, production-ready AI/ML systems, deployment, scalable databases, open-source adoption, and turning ambitious ideas into sustainable products.<br><br>🌱 **I’m currently learning**<br><br>Advanced machine learning, Python backend development, Flask, FastAPI, database design, computer vision, AI agents, and modern product design.<br><br>💬 **Ask me about**<br><br>AI/ML, IoT, UI/UX design, Figma, Canva, graphic design, hackathons, Smart India Hackathon, product development, Delta’s chained ML pipeline, and building projects from idea to implementation.<br><br>⚡ **Fun fact**<br><br>I’m a CSE (AI & ML) student who switches between designing interfaces, building software, experimenting with AI, and exploring entrepreneurial ideas. I’ve led Team NovaX in hackathons, worked on hardware-based solutions like NETRA, and enjoy turning problems into practical products.
+<div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=240&section=header&text=Surajit%20Sadhukhan&fontSize=56&fontColor=ffffff&animation=fadeIn&desc=AI%20%2F%20ML%20%E2%80%A2%20UI%2FUX%20%E2%80%A2%20Product%20Builder&descAlignY=70&descSize=20&fontAlignY=38" width="100%" alt="Header" />
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/_.suro_) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/https://www.linkedin.com/in/surajit-sadhukhan-20059267s7/) [![Stack Overflow](https://img.shields.io/badge/-Stackoverflow-FE7A16?logo=stack-overflow&logoColor=white)](https://stackoverflow.com/users/29462529) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:surajitsadhukhan870@gmail.com) 
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3500&pause=900&color=2DD4BF&center=true&vCenter=true&multiline=true&width=800&height=90&lines=Building+AI+%2F+ML+systems+that+actually+ship;Designing+interfaces+that+feel+right;Turning+ambitious+ideas+into+real+products" alt="Typing animation" />
+</a>
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=plastic&logo=c&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=plastic&logo=dart&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=plastic&logo=openjdk&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=plastic&logo=html5&logoColor=white) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=plastic&logo=r&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=plastic&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=plastic&logo=typescript&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=plastic&logo=netlify&logoColor=#00C7B7) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=plastic&logo=vercel&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=plastic&logo=firebase) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=plastic&logo=django&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=plastic&logo=fastapi) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=plastic&logo=express&logoColor=%2361DAFB) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=plastic&logo=Flutter&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=plastic&logo=flask&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=plastic&logo=next.js&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=plastic&logo=node.js&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=plastic&logo=firebase&logoColor=ffcd34) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=plastic&logo=mongodb&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=plastic&logo=supabase&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=plastic&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=plastic&logo=figma&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=plastic&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=plastic&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=plastic&logo=pandas&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=plastic&logo=TensorFlow&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=plastic&logo=PyTorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=plastic&logo=scikit-learn&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=plastic&logo=scipy&logoColor=%white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=Suro026&theme=blue-green&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://streak-stats.demolab.com/?user=Suro026&theme=blue-green&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=Suro026&theme=blue-green&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
-
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=Suro026&theme=radical&no-frame=false&no-bg=false&margin-w=4)
-
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=Suro026&limit=5&theme=monokai&combine_all_yearly_contributions=true)
+</div>
 
 ---
-[![](https://komarev.com/ghpvc/?username=Suro026&icon=0&color=0)](https://visitcount.itsvg.in)
 
-  ## 💰 You can help me by Donating
-  [![BuyMeACoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/https://buymeacoffee.com/surajitsadu) 
+## 👋 About Me
 
-  
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🔭 Currently working on
+- **PlanSphere**
+- **Durgazoid**
+- **Delta**: an ML-powered real-world mileage and trip fare prediction system
+- A freelancer project-delivery platform
+- An independent open-source QR catalog tool
+
+I'm also a **UI/UX & Graphic Design Intern at GROO Agri**.
+
+</td>
+<td width="50%" valign="top">
+
+### 🌱 Currently learning
+- Advanced machine learning
+- Python backend development (Flask, FastAPI)
+- Database design
+- Computer vision
+- AI agents
+- Modern product design
+
+### ⚡ Fun fact
+I'm a **CSE (AI & ML)** student who switches between designing interfaces, building software, experimenting with AI and exploring entrepreneurial ideas. I've led **Team NovaX** in hackathons, built hardware-based solutions like **NETRA**, and enjoy turning problems into practical products.
+
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 👯 Looking to collaborate on
+AI/ML applications, SaaS products, open-source tools, IoT systems, developer platforms and innovative projects that solve real-world problems.
+
+</td>
+<td width="50%" valign="top">
+
+### 🤝 Looking for help with
+Backend architecture, production-ready AI/ML systems, deployment, scalable databases, open-source adoption and turning ambitious ideas into sustainable products.
+
+</td>
+</tr>
+</table>
+
+### 💬 Ask me about
+`AI/ML` · `IoT` · `UI/UX Design` · `Figma` · `Canva` · `Graphic Design` · `Hackathons` · `Smart India Hackathon` · `Product Development` · `Delta's chained ML pipeline` · `Idea → Implementation`
+
+---
+
+## 💻 Tech Stack
+
+<div align="center">
+
+**Languages**
+
+<img src="https://skillicons.dev/icons?i=c,dart,java,html,r,py,ts&theme=dark" alt="Languages" />
+
+**Frameworks & Runtimes**
+
+<img src="https://skillicons.dev/icons?i=django,fastapi,express,flask,flutter,nextjs,nodejs&theme=dark" alt="Frameworks" />
+
+**Data, AI & ML**
+
+<img src="https://skillicons.dev/icons?i=pandas,tensorflow,pytorch,sklearn,numpy,scipy,matplotlib&theme=dark" alt="Data and AI" />
+
+**Databases & Cloud**
+
+<img src="https://skillicons.dev/icons?i=firebase,mongodb,supabase,netlify,vercel&theme=dark" alt="Databases and cloud" />
+
+**Design**
+
+<img src="https://skillicons.dev/icons?i=figma,canva&theme=dark" alt="Design tools" />
+
+</div>
+
+---
+
+## 📊 GitHub Stats
+
+<div align="center">
+
+<img height="180" src="https://github-readme-stats.vercel.app/api?username=Suro026&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true" alt="GitHub stats" />
+<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Suro026&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
+<br/>
+<img src="https://streak-stats.demolab.com/?user=Suro026&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+<br/><br/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Suro026&theme=tokyo-night&hide_border=true&area=true" alt="Activity graph" />
+
+</div>
+
+### 🏆 Trophies
+
+<div align="center">
+<img src="https://github-profile-trophy.vercel.app/?username=Suro026&theme=tokyonight&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies" />
+</div>
+
+### 🔝 Top Contributed Repos
+
+<div align="center">
+<img src="https://github-contributor-stats.vercel.app/api?username=Suro026&limit=5&theme=tokyonight&combine_all_yearly_contributions=true" alt="Top contributed repos" />
+</div>
+
+---
+
+## 🌐 Let's Connect
+
+<div align="center">
+
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/_.suro_)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/surajit-sadhukhan-20059267s7/)
+[![Stack Overflow](https://img.shields.io/badge/Stack_Overflow-FE7A16?style=for-the-badge&logo=stack-overflow&logoColor=white)](https://stackoverflow.com/users/29462529)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:surajitsadhukhan870@gmail.com)
+
+</div>
+
+---
+
+## ☕ Support My Work
+
+<div align="center">
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/surajitsadu)
+
+</div>
+
+---
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" alt="Footer" />
+
+<img src="https://komarev.com/ghpvc/?username=Suro026&style=flat-square&color=2DD4BF" alt="Profile views" />
+
+</div>
