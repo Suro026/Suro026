@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/scene.svg" width="100%" alt="Surajit Sadhukhan, sanctum scene" />
+<img src="assets/hero.svg" width="100%" alt="Surajit Sadhukhan, sigil network banner" />
 
 <br/>
 
@@ -35,10 +35,6 @@ const surajit = {
 ## ⟁ The Sigil · Core Arts
 
 <img src="assets/sigil.svg" width="720" alt="Sigil" />
-
-<br/><br/>
-
-<img src="assets/hero.svg" width="100%" alt="Sigil network banner" />
 
 </div>
 
