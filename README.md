@@ -66,10 +66,6 @@ const surajit = {
 
 <img src="assets/stats.svg" width="820" alt="GitHub record: contributions, streaks and languages" />
 
-<br/><br/>
-
-<img src="https://github-profile-trophy.vercel.app/?username=Suro026&theme=gruvbox&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies" />
-
 </div>
 
 <img src="assets/portal.svg" width="100%" alt="Portal" />
