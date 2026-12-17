@@ -23,8 +23,8 @@
     .sub { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #B88A3E; text-anchor: middle; }
     .track { fill: none; stroke: #1E2A44; stroke-width: 9; }
     .arc { fill: none; stroke: url(#gold); stroke-width: 9; stroke-linecap: round; filter: url(#glow);
-            stroke-dasharray: 326.7; stroke-dashoffset: 326.7;
-            transform: rotate(-90deg); transform-origin: 450px 130px; animation: fill 2.2s ease-out 0.4s forwards; }
+            stroke-dasharray: 251.3; stroke-dashoffset: 251.3;
+            transform: rotate(-90deg); transform-origin: 450px 112px; animation: fill 2.2s ease-out 0.4s forwards; }
     .fade { opacity: 0; animation: up 0.9s ease-out forwards; }
     .f1 { animation-delay: 0.2s; }
     .f2 { animation-delay: 0.5s; }
@@ -34,7 +34,7 @@
     .foot { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #6B5A3A; }
     .spark { fill: #FFE29A; animation: twinkle 2.8s ease-in-out infinite; }
     .caret { fill: #FFC75F; animation: blink 1s steps(2, start) infinite; }
-    @keyframes fill { to { stroke-dashoffset: 23.3; } }
+    @keyframes fill { to { stroke-dashoffset: 18.0; } }
     @keyframes grow { to { transform: scaleX(1); } }
     @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
@@ -52,12 +52,12 @@
   </g>
 
   <rect class="panel" x="325" y="44" width="250" height="170" rx="14"/>
-  <circle class="track" cx="450" cy="130" r="52"/>
-  <circle class="arc" cx="450" cy="130" r="52"/>
+  <circle class="track" cx="450" cy="112" r="40"/>
+  <circle class="arc" cx="450" cy="112" r="40"/>
   <g class="fade f2">
-    <text x="450" y="142" class="big" style="font-size:42px">13</text>
-    <text x="450" y="200" class="lbl">Current Streak</text>
-    <text x="450" y="202" class="sub" dy="12">Dec 3 – Dec 15</text>
+    <text x="450" y="124" class="big" style="font-size:38px">13</text>
+    <text x="450" y="178" class="lbl">Current Streak</text>
+    <text x="450" y="200" class="sub">Dec 3 – Dec 15</text>
   </g>
 
   <rect class="panel" x="610" y="44" width="250" height="170" rx="14"/>

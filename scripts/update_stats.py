@@ -21,7 +21,9 @@ API = "https://api.github.com/graphql"
 LOGIN = os.environ.get("PROFILE_LOGIN", "Suro026")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "stats.svg")
-RING_C = 2 * math.pi * 52
+RING_R = 40
+RING_CX, RING_CY = 450, 112
+RING_C = 2 * math.pi * RING_R
 PALETTE = ["#FFC75F", "#FF7A18", "#FFE29A", "#B88A3E", "#FFB13B", "#FF5A1F"]
 
 CAL_QUERY = """
@@ -219,7 +221,7 @@ def build_svg(created, total, cur, lon, langs, updated):
     .track {{ fill: none; stroke: #1E2A44; stroke-width: 9; }}
     .arc {{ fill: none; stroke: url(#gold); stroke-width: 9; stroke-linecap: round; filter: url(#glow);
             stroke-dasharray: {RING_C:.1f}; stroke-dashoffset: {RING_C:.1f};
-            transform: rotate(-90deg); transform-origin: 450px 130px; animation: fill 2.2s ease-out 0.4s forwards; }}
+            transform: rotate(-90deg); transform-origin: {RING_CX}px {RING_CY}px; animation: fill 2.2s ease-out 0.4s forwards; }}
     .fade {{ opacity: 0; animation: up 0.9s ease-out forwards; }}
     .f1 {{ animation-delay: 0.2s; }}
     .f2 {{ animation-delay: 0.5s; }}
@@ -247,12 +249,12 @@ def build_svg(created, total, cur, lon, langs, updated):
   </g>
 
   <rect class="panel" x="325" y="44" width="250" height="170" rx="14"/>
-  <circle class="track" cx="450" cy="130" r="52"/>
-  <circle class="arc" cx="450" cy="130" r="52"/>
+  <circle class="track" cx="{RING_CX}" cy="{RING_CY}" r="{RING_R}"/>
+  <circle class="arc" cx="{RING_CX}" cy="{RING_CY}" r="{RING_R}"/>
   <g class="fade f2">
-    <text x="450" y="142" class="big" style="font-size:42px">{cur_n}</text>
-    <text x="450" y="200" class="lbl">Current Streak</text>
-    <text x="450" y="202" class="sub" dy="12">{cur_range}</text>
+    <text x="450" y="124" class="big" style="font-size:38px">{cur_n}</text>
+    <text x="450" y="178" class="lbl">Current Streak</text>
+    <text x="450" y="200" class="sub">{cur_range}</text>
   </g>
 
   <rect class="panel" x="610" y="44" width="250" height="170" rx="14"/>
