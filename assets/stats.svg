@@ -24,7 +24,7 @@
     .track { fill: none; stroke: #1E2A44; stroke-width: 9; }
     .arc { fill: none; stroke: url(#gold); stroke-width: 9; stroke-linecap: round; filter: url(#glow);
             stroke-dasharray: 251.3; stroke-dashoffset: 251.3;
-            transform: rotate(-90deg); transform-origin: 450px 112px; animation: fill 2.2s ease-out 0.4s forwards; }
+            transform: rotate(-90deg); transform-origin: 345px 112px; animation: fill 2.2s ease-out 0.4s forwards; }
     .fade { opacity: 0; animation: up 0.9s ease-out forwards; }
     .f1 { animation-delay: 0.2s; }
     .f2 { animation-delay: 0.5s; }
@@ -34,7 +34,7 @@
     .foot { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #6B5A3A; }
     .spark { fill: #FFE29A; animation: twinkle 2.8s ease-in-out infinite; }
     .caret { fill: #FFC75F; animation: blink 1s steps(2, start) infinite; }
-    @keyframes fill { to { stroke-dashoffset: 0.0; } }
+    @keyframes fill { to { stroke-dashoffset: 18.0; } }
     @keyframes grow { to { transform: scaleX(1); } }
     @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
@@ -44,45 +44,52 @@
   <rect width="900" height="380" rx="18" fill="url(#bg)"/>
   <text x="40" y="30" class="title">// github.record()<tspan class="caret"> _</tspan></text>
 
-  <rect class="panel" x="40" y="44" width="250" height="170" rx="14"/>
+  <rect class="panel" x="40" y="44" width="190" height="170" rx="14"/>
   <g class="fade f1">
-    <text x="165" y="128" class="big">1,056</text>
-    <text x="165" y="162" class="lbl">Total Contributions</text>
-    <text x="165" y="186" class="sub">Jul 22, 2024 → Present</text>
+    <text x="135" y="128" class="big">970</text>
+    <text x="135" y="162" class="lbl">Total Contributions</text>
+    <text x="135" y="186" class="sub">Jul 22, 2024 → Present</text>
   </g>
 
-  <rect class="panel" x="325" y="44" width="250" height="170" rx="14"/>
-  <circle class="track" cx="450" cy="112" r="40"/>
-  <circle class="arc" cx="450" cy="112" r="40"/>
+  <rect class="panel" x="250" y="44" width="190" height="170" rx="14"/>
+  <circle class="track" cx="345" cy="112" r="40"/>
+  <circle class="arc" cx="345" cy="112" r="40"/>
   <g class="fade f2">
-    <text x="450" y="124" class="big" style="font-size:38px">18</text>
-    <text x="450" y="178" class="lbl">Current Streak</text>
-    <text x="450" y="200" class="sub">Dec 3 – Dec 20</text>
+    <text x="345" y="124" class="big" style="font-size:38px">13</text>
+    <text x="345" y="178" class="lbl">Current Streak</text>
+    <text x="345" y="200" class="sub">Dec 3 – Dec 15</text>
   </g>
 
-  <rect class="panel" x="610" y="44" width="250" height="170" rx="14"/>
+  <rect class="panel" x="460" y="44" width="190" height="170" rx="14"/>
   <g class="fade f3">
-    <text x="735" y="128" class="big">18</text>
-    <text x="735" y="162" class="lbl">Longest Streak</text>
-    <text x="735" y="186" class="sub">Dec 3 – Dec 20</text>
+    <text x="555" y="128" class="big">14</text>
+    <text x="555" y="162" class="lbl">Longest Streak</text>
+    <text x="555" y="186" class="sub">Sep 21 – Oct 4</text>
+  </g>
+
+  <rect class="panel" x="670" y="44" width="190" height="170" rx="14"/>
+  <g class="fade f3">
+    <text x="765" y="128" class="big">12</text>
+    <text x="765" y="162" class="lbl">Best Day</text>
+    <text x="765" y="186" class="sub">Oct 3, 2026</text>
   </g>
 
   <text x="40" y="250" class="title">MOST USED LANGUAGES</text>
   <rect x="40" y="262" width="820" height="14" rx="7" fill="#0E1424"/>
-    <rect class="seg" x="40.0" y="262" width="351.8" height="14" fill="#FFC75F" style="animation-delay:0.10s"/>
-  <rect class="seg" x="391.8" y="262" width="229.7" height="14" fill="#FF7A18" style="animation-delay:0.25s"/>
-  <rect class="seg" x="621.6" y="262" width="123.1" height="14" fill="#FFE29A" style="animation-delay:0.40s"/>
-  <rect class="seg" x="744.6" y="262" width="52.2" height="14" fill="#B88A3E" style="animation-delay:0.55s"/>
-  <rect class="seg" x="796.8" y="262" width="34.0" height="14" fill="#FFB13B" style="animation-delay:0.70s"/>
-  <rect class="seg" x="830.9" y="262" width="16.6" height="14" fill="#FF5A1F" style="animation-delay:0.85s"/>
+    <rect class="seg" x="40.0" y="262" width="358.2" height="14" fill="#FFC75F" style="animation-delay:0.10s"/>
+  <rect class="seg" x="398.2" y="262" width="233.9" height="14" fill="#FF7A18" style="animation-delay:0.25s"/>
+  <rect class="seg" x="632.0" y="262" width="123.2" height="14" fill="#FFE29A" style="animation-delay:0.40s"/>
+  <rect class="seg" x="755.3" y="262" width="53.1" height="14" fill="#B88A3E" style="animation-delay:0.55s"/>
+  <rect class="seg" x="808.4" y="262" width="34.6" height="14" fill="#FFB13B" style="animation-delay:0.70s"/>
+  <rect class="seg" x="843.0" y="262" width="16.9" height="14" fill="#FF5A1F" style="animation-delay:0.85s"/>
 
   <g class="legend">
-        <circle cx="46.0" cy="302" r="5" fill="#FFC75F"/><text x="58.0" y="306">JavaScript 42.91%</text>
-    <circle cx="182.7" cy="302" r="5" fill="#FF7A18"/><text x="194.7" y="306">TypeScript 28.02%</text>
-    <circle cx="319.4" cy="302" r="5" fill="#FFE29A"/><text x="331.4" y="306">Python 15.01%</text>
-    <circle cx="456.1" cy="302" r="5" fill="#B88A3E"/><text x="468.1" y="306">CSS 6.37%</text>
-    <circle cx="592.8" cy="302" r="5" fill="#FFB13B"/><text x="604.8" y="306">HTML 4.15%</text>
-    <circle cx="729.5" cy="302" r="5" fill="#FF5A1F"/><text x="741.5" y="306">Java 2.03%</text>
+        <circle cx="46.0" cy="302" r="5" fill="#FFC75F"/><text x="58.0" y="306">JavaScript 43.68%</text>
+    <circle cx="182.7" cy="302" r="5" fill="#FF7A18"/><text x="194.7" y="306">TypeScript 28.52%</text>
+    <circle cx="319.4" cy="302" r="5" fill="#FFE29A"/><text x="331.4" y="306">Python 15.03%</text>
+    <circle cx="456.1" cy="302" r="5" fill="#B88A3E"/><text x="468.1" y="306">CSS 6.48%</text>
+    <circle cx="592.8" cy="302" r="5" fill="#FFB13B"/><text x="604.8" y="306">HTML 4.22%</text>
+    <circle cx="729.5" cy="302" r="5" fill="#FF5A1F"/><text x="741.5" y="306">Java 2.06%</text>
   </g>
 
   <text x="860" y="356" class="foot" text-anchor="end">auto-updated daily · 2026-12-20</text>

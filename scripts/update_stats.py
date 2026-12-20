@@ -22,7 +22,7 @@ LOGIN = os.environ.get("PROFILE_LOGIN", "Suro026")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "stats.svg")
 RING_R = 40
-RING_CX, RING_CY = 450, 112
+RING_CX, RING_CY = 345, 112
 RING_C = 2 * math.pi * RING_R
 PALETTE = ["#FFC75F", "#FF7A18", "#FFE29A", "#B88A3E", "#FFB13B", "#FF5A1F"]
 
@@ -156,17 +156,20 @@ def demo_data():
     total = 970
     cur = (13, dt.date(2026, 12, 3), dt.date(2026, 12, 15))
     lon = (14, dt.date(2024, 9, 21), dt.date(2024, 10, 4))
+    best = (12, dt.date(2026, 10, 3))
     langs = [("JavaScript", 43.68), ("TypeScript", 28.52), ("Python", 15.03),
              ("CSS", 6.48), ("HTML", 4.22), ("Java", 2.06)]
-    return created, total, cur, lon, langs
+    return created, total, cur, lon, langs, best
 
 
 def fmt(d):
     return d.strftime("%b %-d")
 
 
-def build_svg(created, total, cur, lon, langs, updated):
+def build_svg(created, total, cur, lon, langs, updated, best):
     cur_n, cur_start, cur_end = cur
+    best_n, best_date = best
+    best_day = best_date.strftime("%b %-d, %Y") if best_date else "—"
     lon_n = lon[0]
     frac = (cur_n / lon_n) if lon_n else 0.0
     target = RING_C * (1 - min(max(frac, 0.0), 1.0))
@@ -241,27 +244,34 @@ def build_svg(created, total, cur, lon, langs, updated):
   <rect width="900" height="380" rx="18" fill="url(#bg)"/>
   <text x="40" y="30" class="title">// github.record()<tspan class="caret"> _</tspan></text>
 
-  <rect class="panel" x="40" y="44" width="250" height="170" rx="14"/>
+  <rect class="panel" x="40" y="44" width="190" height="170" rx="14"/>
   <g class="fade f1">
-    <text x="165" y="128" class="big">{total:,}</text>
-    <text x="165" y="162" class="lbl">Total Contributions</text>
-    <text x="165" y="186" class="sub">{since} → Present</text>
+    <text x="135" y="128" class="big">{total:,}</text>
+    <text x="135" y="162" class="lbl">Total Contributions</text>
+    <text x="135" y="186" class="sub">{since} → Present</text>
   </g>
 
-  <rect class="panel" x="325" y="44" width="250" height="170" rx="14"/>
+  <rect class="panel" x="250" y="44" width="190" height="170" rx="14"/>
   <circle class="track" cx="{RING_CX}" cy="{RING_CY}" r="{RING_R}"/>
   <circle class="arc" cx="{RING_CX}" cy="{RING_CY}" r="{RING_R}"/>
   <g class="fade f2">
-    <text x="450" y="124" class="big" style="font-size:38px">{cur_n}</text>
-    <text x="450" y="178" class="lbl">Current Streak</text>
-    <text x="450" y="200" class="sub">{cur_range}</text>
+    <text x="{RING_CX}" y="124" class="big" style="font-size:38px">{cur_n}</text>
+    <text x="{RING_CX}" y="178" class="lbl">Current Streak</text>
+    <text x="{RING_CX}" y="200" class="sub">{cur_range}</text>
   </g>
 
-  <rect class="panel" x="610" y="44" width="250" height="170" rx="14"/>
+  <rect class="panel" x="460" y="44" width="190" height="170" rx="14"/>
   <g class="fade f3">
-    <text x="735" y="128" class="big">{lon_n}</text>
-    <text x="735" y="162" class="lbl">Longest Streak</text>
-    <text x="735" y="186" class="sub">{lon_range}</text>
+    <text x="555" y="128" class="big">{lon_n}</text>
+    <text x="555" y="162" class="lbl">Longest Streak</text>
+    <text x="555" y="186" class="sub">{lon_range}</text>
+  </g>
+
+  <rect class="panel" x="670" y="44" width="190" height="170" rx="14"/>
+  <g class="fade f3">
+    <text x="765" y="128" class="big">{best_n}</text>
+    <text x="765" y="162" class="lbl">Best Day</text>
+    <text x="765" y="186" class="sub">{best_day}</text>
   </g>
 
   <text x="40" y="250" class="title">MOST USED LANGUAGES</text>
@@ -284,7 +294,7 @@ def build_svg(created, total, cur, lon, langs, updated):
 def main():
     demo = "--demo" in sys.argv
     if demo:
-        created, total, cur, lon, langs = demo_data()
+        created, total, cur, lon, langs, best = demo_data()
     else:
         created, total, days = fetch_calendar()
         ln, ls, le = longest_streak(days)
@@ -292,9 +302,10 @@ def main():
         cur = (cn, cs, ce)
         lon = (ln, ls, le)
         langs = fetch_languages()
+        best = max(((c, d) for d, c in days.items()), default=(0, None))
 
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    svg = build_svg(created, total, cur, lon, langs, updated)
+    svg = build_svg(created, total, cur, lon, langs, updated, best)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(svg)
     print(f"wrote {os.path.normpath(OUT)} (total={total}, current={cur[0]}, longest={lon[0]})")
