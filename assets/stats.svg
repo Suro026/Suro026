@@ -46,7 +46,7 @@
 
   <rect class="panel" x="40" y="44" width="250" height="170" rx="14"/>
   <g class="fade f1">
-    <text x="165" y="128" class="big">1,053</text>
+    <text x="165" y="128" class="big">1,056</text>
     <text x="165" y="162" class="lbl">Total Contributions</text>
     <text x="165" y="186" class="sub">Jul 22, 2024 → Present</text>
   </g>
@@ -55,16 +55,16 @@
   <circle class="track" cx="450" cy="112" r="40"/>
   <circle class="arc" cx="450" cy="112" r="40"/>
   <g class="fade f2">
-    <text x="450" y="124" class="big" style="font-size:38px">17</text>
+    <text x="450" y="124" class="big" style="font-size:38px">18</text>
     <text x="450" y="178" class="lbl">Current Streak</text>
-    <text x="450" y="200" class="sub">Dec 3 – Dec 19</text>
+    <text x="450" y="200" class="sub">Dec 3 – Dec 20</text>
   </g>
 
   <rect class="panel" x="610" y="44" width="250" height="170" rx="14"/>
   <g class="fade f3">
-    <text x="735" y="128" class="big">17</text>
+    <text x="735" y="128" class="big">18</text>
     <text x="735" y="162" class="lbl">Longest Streak</text>
-    <text x="735" y="186" class="sub">Dec 3 – Dec 19</text>
+    <text x="735" y="186" class="sub">Dec 3 – Dec 20</text>
   </g>
 
   <text x="40" y="250" class="title">MOST USED LANGUAGES</text>
