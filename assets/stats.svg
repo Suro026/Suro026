@@ -46,7 +46,7 @@
 
   <rect class="panel" x="40" y="44" width="190" height="170" rx="14"/>
   <g class="fade f1">
-    <text x="135" y="128" class="big">1,207</text>
+    <text x="135" y="128" class="big">1,226</text>
     <text x="135" y="162" class="lbl">Total Contributions</text>
     <text x="135" y="186" class="sub">Jul 22, 2024 → Present</text>
   </g>
