@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Draw the static README cards. Edit the text here, then run:
+"""Draw the vector README cards. Edit the text here, then run:
 
     python scripts/build_cards.py
+
+The "What I do" and "Tools I use" cards are 3D renders: see scripts/render3d.
 """
 import json
-import math
 import os
 import random
 
-from ui import (CARD, THEMES, DATA, DESIGN, FAINT, HERE, LIFT, LINE, MUTED, TEXT,
-                card, paragraph, save, text, width, wrap)
+from ui import CARD, DATA, DESIGN, HERE, LINE, MUTED, TEXT, card, save, text, width, wrap
 
 HALF, FULL = 412, 836
-WIRE = "#D3B4BA"  # line art inside the pictures
 
 
 def load(name):
@@ -94,7 +93,7 @@ def hero(name, w, pitch, ox, oy, inset, sizes):
 
 def ticker():
     """Tool names scrolling past in an endless band."""
-    names = [t for _, _, tools in STACK for t in tools][:18]
+    names = TOOLS
     x, one = 0, ""
     for i, t in enumerate(names):
         one += text(x, 39, t, 22, "display", "#FFFFFF" if i % 2 else "#FFD9DD") + f'<circle cx="{x + width(t, 22, "display") + 20:.1f}" cy="32" r="4" fill="#FFF"/>'
@@ -115,90 +114,8 @@ def headings():
 ''')
 
 
-# --------------------------------------------------------------- bento
-def tile(name, title, copy, art, css="", w=HALF, h=272, theme="light"):
-    _, _, _, ink, soft, _ = THEMES[theme]
-    body = art + text(24, h - 72, title, 24, "display", ink) + paragraph(24, h - 44, copy, 15, w - 48, fill=soft)
-    save(name, card(w, h, body, f"{title}. {copy}", css, theme=theme))
-
-
-def bento():
-    # Design: a frame being resized by a cursor
-    art = glow(206, 80, 170, "warm") + f'''
-<rect x="92" y="34" width="228" height="112" rx="10" fill="{CARD}" stroke="{WIRE}"/>
-<rect class="ph" x="108" y="50" width="62" height="80" rx="6" fill="{DESIGN}" opacity=".9"/>
-<rect x="184" y="52" width="96" height="10" rx="5" fill="{TEXT}"/>
-<rect x="184" y="72" width="118" height="7" rx="3.5" fill="{FAINT}"/><rect x="184" y="86" width="84" height="7" rx="3.5" fill="{FAINT}"/>
-<rect class="btn" x="184" y="106" width="70" height="24" rx="12" fill="{DATA}"/>
-<rect class="sel" x="178" y="100" width="106" height="36" fill="none" stroke="{DESIGN}" stroke-width="1.5"/>''' + cursor(286, 138, TEXT, "c")
-    tile("about-design.svg", "Design", "UI/UX and graphic design at GROO Agri, working in Figma and Canva.", art,
-         "@keyframes c{0%,20%{transform:translate(60px,-70px)}45%,80%{transform:none}100%{transform:translate(60px,-70px)}}.c{animation:c 5s ease-in-out infinite}"
-         "@keyframes s{0%,40%{opacity:0}46%,80%{opacity:1}86%,100%{opacity:0}}.sel{animation:s 5s linear infinite}@keyframes bk{0%,40%,90%,100%{transform:none}50%,80%{transform:scale(1.35,1)}}.btn{transform-origin:184px 118px;animation:bk 5s ease-in-out infinite}@keyframes ph{0%,100%{height:80px}50%{height:46px}}.ph{animation:ph 5s ease-in-out infinite}")
-
-    # ML: a small network with signals moving through it
-    cols = [(112, [50, 90, 130]), (180, [34, 71, 109, 146]), (248, [34, 71, 109, 146]), (312, [70, 110])]
-    edges = [((xa, ya), (xb, yb)) for (xa, la), (xb, lb) in zip(cols, cols[1:]) for ya in la for yb in lb]
-    art = glow(206, 80, 170, "cool") + f'<path d="{"".join(f"M{a[0]} {a[1]}L{b[0]} {b[1]}" for a, b in edges)}" stroke="{WIRE}" stroke-opacity=".7" fill="none"/>'
-    for i, path in enumerate(([50, 71, 34, 70], [90, 109, 71, 110], [130, 146, 109, 70], [50, 34, 109, 110], [130, 71, 146, 110], [90, 34, 71, 70])):
-        d = "M" + "L".join(f"{c[0]} {y}" for c, y in zip(cols, path))
-        art += f'<path class="sig" style="animation-delay:{-i * .4:.1f}s" pathLength="1" d="{d}" stroke="{DATA if i % 2 else TEXT}" stroke-width="3" fill="none"/>'
-    for i, (x, ys) in enumerate(cols):
-        art += "".join(f'<circle class="n" style="animation-delay:{i * .35:.2f}s" cx="{x}" cy="{y}" r="7" fill="{CARD}" stroke="{DESIGN if i == 3 else DATA}" stroke-width="2"/>' for y in ys)
-    tile("about-ml.svg", "Machine learning", "Studying advanced ML, computer vision and AI agents, with FastAPI and Flask.", art,
-         "@keyframes sig{0%{stroke-dashoffset:.25}90%,100%{stroke-dashoffset:-1}}@keyframes n{0%,60%,100%{fill:#FFF}25%{fill:#E5172F}}.n{animation:n 2.4s linear infinite}.sig{stroke-dasharray:.25 2;stroke-dashoffset:.25;animation:sig 2.4s linear infinite}")
-
-    # Team NovaX: people orbiting one build
-    art = glow(206, 88, 150, "cool") + f'<circle cx="206" cy="90" r="58" fill="none" stroke="{WIRE}"/><circle class="pg" cx="206" cy="90" r="20" fill="none" stroke="{DATA}" stroke-width="2"/><circle class="pg" style="animation-delay:-1.5s" cx="206" cy="90" r="20" fill="none" stroke="{DATA}" stroke-width="2"/><g class="orb">'
-    for i in range(5):
-        a = math.tau * i / 5 - math.pi / 2
-        x, y = 206 + 58 * math.cos(a), 90 + 58 * math.sin(a)
-        art += f'<path d="M206 90L{x:.1f} {y:.1f}" stroke="{WIRE}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{12 if i == 0 else 9}" fill="{DESIGN if i == 0 else LIFT}" stroke="{DESIGN if i == 0 else DATA}" stroke-width="2"/>'
-    art += f'</g><rect x="186" y="70" width="40" height="40" rx="10" fill="{CARD}" stroke="{DATA}" stroke-width="2"/><path d="M198 84l-6 6 6 6M214 84l6 6-6 6" fill="none" stroke="{TEXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    tile("about-team.svg", "Hackathons", "Led Team NovaX, and built NETRA, a hardware project.", art,
-         "@keyframes o{to{transform:rotate(360deg)}}.orb{transform-origin:206px 90px;animation:o 12s linear infinite}@keyframes pg{from{r:20px;opacity:.9}to{r:86px;opacity:0}}.pg{animation:pg 3s ease-out infinite}")
-
-    # Collaboration: two shapes that fit
-    art = f'''
-<path class="l" d="M110 48h86v26a16 16 0 0 1 0 32v26h-86z" fill="#FFF" stroke="#FFF" stroke-width="2" stroke-linejoin="round"/>
-<path class="r" d="M302 48h-106v26a16 16 0 0 1 0 32v26h106z" fill="#14090B" stroke="#14090B" stroke-width="2" stroke-linejoin="round"/>'''
-    tile("about-collab.svg", "Open to collaborate", "AI/ML apps, SaaS, IoT and open source. Glad of help with backends and deployment.", art,
-         "@keyframes l{0%,15%,100%{transform:translateX(-40px)}45%,75%{transform:none}}@keyframes r{0%,15%,100%{transform:translateX(40px)}45%,75%{transform:none}}"
-         ".l{animation:l 3.6s ease-in-out infinite}.r{animation:r 3.6s ease-in-out infinite}", theme="red")
-
-
-# --------------------------------------------------------------- stack
-STACK = [
-    ("stack-frontend.svg", "Frontend and mobile", ["JavaScript", "TypeScript", "Next.js", "HTML", "Flutter", "Dart"]),
-    ("stack-backend.svg", "Backend and data", ["Python", "Node.js", "FastAPI", "Django", "Flask", "Express", "MongoDB", "Supabase", "Java", "C"]),
-    ("stack-ml.svg", "Machine learning", ["PyTorch", "TensorFlow", "scikit-learn", "NumPy", "pandas", "SciPy", "Matplotlib", "R"]),
-    ("stack-cloud.svg", "Cloud and design", ["Vercel", "Netlify", "Firebase", "Figma", "Canva"]),
-]
-
-
-def stack():
-    icons = load("icons.json")
-    for pair in ((STACK[0], STACK[3]), (STACK[1], STACK[2])):
-        drawn = []
-        for name, title, tools in pair:
-            x, y, out = 24, 66, ""
-            for t in tools:
-                icon = icons.get(t)
-                w = width(t, 15, "strong") + (52 if icon else 28)
-                if x + w > HALF - 20:
-                    x, y = 24, y + 46
-                lit = f'style="animation-delay:{tools.index(t) * .4:.1f}s;animation-duration:{len(tools) * .4 + .8:.1f}s"'
-                out += f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="38" rx="10" fill="{CARD}" stroke="{LINE}"/><rect class="on" {lit} x="{x:.1f}" y="{y}" width="{w:.1f}" height="38" rx="10" fill="#E5172F" opacity="0"/>'
-                if icon:
-                    out += f'<path class="ic" {lit} transform="translate({x + 13:.1f} {y + 10.5}) scale(.7083)" fill="{DATA}" d="{icon}"/>'
-                out += text(x + (38 if icon else 14), y + 24.5, t, 15, "strong", attrs=f'class="tx" {lit}')
-                x += w + 8
-            drawn.append((name, title, tools, out, y + 38 + 24))
-        h = max(d[4] for d in drawn)
-        for name, title, tools, out, _ in drawn:
-            body = glow(HALF - 30, 0, 200, "cool") + text(24, 42, title, 20, "display") + out
-            save(name, card(HALF, h, body, f"{title}: {', '.join(tools)}",
-                 "@keyframes on{0%,22%,100%{opacity:0}6%,14%{opacity:1}}.on{animation:on 4s linear infinite}@keyframes ic{0%,22%,100%{fill:#E5172F}6%,14%{fill:#FFF}}.ic{animation:ic 4s linear infinite}@keyframes tx{0%,22%,100%{fill:#14090B}6%,14%{fill:#FFF}}.tx{animation:tx 4s linear infinite}"))
-
+TOOLS = ["JavaScript", "TypeScript", "Next.js", "Flutter", "Dart", "Python", "Node.js", "FastAPI", "Django", "Flask",
+         "Express", "MongoDB", "Supabase", "PyTorch", "TensorFlow", "Firebase", "Figma", "Canva"]
 
 # ------------------------------------------------------------- connect
 def connect():
@@ -216,6 +133,4 @@ if __name__ == "__main__":
     hero("hero-small.svg", HALF, 2.8, 36, 34, 22, (22, 16))
     ticker()
     headings()
-    bento()
-    stack()
     connect()

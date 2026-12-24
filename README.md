@@ -17,19 +17,19 @@
 <p align="center"><img src="assets/heading-what.svg" width="412" alt="What I do" /></p>
 
 <p align="center">
-  <a href="https://github.com/Suro026"><img src="assets/about-design.svg" width="416" alt="Design: UI/UX and graphic design at GROO Agri, working in Figma and Canva." /></a>
-  <a href="https://github.com/Suro026"><img src="assets/about-ml.svg" width="416" alt="Machine learning: studying advanced ML, computer vision and AI agents, with FastAPI and Flask." /></a>
-  <a href="https://github.com/Suro026"><img src="assets/about-team.svg" width="416" alt="Hackathons: led Team NovaX, and built NETRA, a hardware project." /></a>
-  <a href="mailto:surajitsadhukhan870@gmail.com"><img src="assets/about-collab.svg" width="416" alt="Open to collaborate on AI/ML apps, SaaS, IoT and open source. Glad of help with backends and deployment." /></a>
+  <a href="https://github.com/Suro026"><img src="assets/about-design.webp" width="416" alt="Design: UI/UX and graphic design at GROO Agri, working in Figma and Canva." /></a>
+  <a href="https://github.com/Suro026"><img src="assets/about-ml.webp" width="416" alt="Machine learning: studying advanced ML, computer vision and AI agents, with FastAPI and Flask." /></a>
+  <a href="https://github.com/Suro026"><img src="assets/about-team.webp" width="416" alt="Hackathons: led Team NovaX, and built NETRA, a hardware project." /></a>
+  <a href="mailto:surajitsadhukhan870@gmail.com"><img src="assets/about-collab.webp" width="416" alt="Open to collaborate on AI/ML apps, SaaS, IoT and open source. Glad of help with backends and deployment." /></a>
 </p>
 
 <p align="center"><img src="assets/heading-tools.svg" width="412" alt="Tools I use" /></p>
 
 <p align="center">
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-frontend.svg" width="416" alt="Frontend and mobile: JavaScript, TypeScript, Next.js, HTML, Flutter, Dart" /></a>
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-cloud.svg" width="416" alt="Cloud and design: Vercel, Netlify, Firebase, Figma, Canva" /></a>
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-backend.svg" width="416" alt="Backend and data: Python, Node.js, FastAPI, Django, Flask, Express, MongoDB, Supabase, Java, C" /></a>
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-ml.svg" width="416" alt="Machine learning: PyTorch, TensorFlow, scikit-learn, NumPy, pandas, SciPy, Matplotlib, R" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-frontend.webp" width="416" alt="Frontend and mobile: JavaScript, TypeScript, Next.js, HTML, Flutter, Dart" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-cloud.webp" width="416" alt="Cloud and design: Vercel, Netlify, Firebase, Figma, Canva" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-backend.webp" width="416" alt="Backend and data: Python, Node.js, FastAPI, Django, Flask, Express, MongoDB, Supabase, Java, C" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-ml.webp" width="416" alt="Machine learning: PyTorch, TensorFlow, scikit-learn, NumPy, pandas, SciPy, Matplotlib, R" /></a>
 </p>
 
 <p align="center"><img src="assets/heading-activity.svg" width="412" alt="GitHub activity" /></p>
