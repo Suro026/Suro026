@@ -104,7 +104,7 @@ def ticker():
 
 
 def headings():
-    for name, label in [("what", "What I do"), ("projects", "Projects"), ("tools", "Tools I use"), ("activity", "GitHub activity")]:
+    for name, label in [("what", "What I do"), ("tools", "Tools I use"), ("activity", "GitHub activity")]:
         half = width(label, 32, "display") / 2 + 22
         lines = "".join(f'<path d="M{a} 34H{b}" stroke="{LINE}" stroke-width="2"/><path class="h" pathLength="1" d="M{a} 34H{b}" stroke="{DATA}" stroke-width="3" stroke-linecap="round"/>'
                         for a, b in ((round(206 - half), 6), (round(206 + half), 406)))
@@ -200,85 +200,6 @@ def stack():
                  "@keyframes on{0%,22%,100%{opacity:0}6%,14%{opacity:1}}.on{animation:on 4s linear infinite}@keyframes ic{0%,22%,100%{fill:#FF2E43}6%,14%{fill:#FFF}}.ic{animation:ic 4s linear infinite}"))
 
 
-# ------------------------------------------------------------ projects
-def projects():
-    # Delta: one prediction feeding the next
-    def chain(x, y, w=112, gap=36):
-        """Three stages, each feeding the next. (x, y) is the top left corner."""
-        out, step = "", w + gap
-        for i, (label, sub) in enumerate([("Trip", "input"), ("Mileage", "stage one"), ("Fare", "stage two")]):
-            cx = x + i * step + w / 2
-            if i:
-                line = f'd="M{x + i * step - gap} {y + 39}h{gap}"'
-                out += f'<path {line} stroke="#FF8A94" stroke-width="2"/><path class="p" style="animation-delay:{i * .9 - .5:.1f}s" pathLength="1" {line} stroke="#FFF" stroke-width="5" stroke-linecap="round"/>'
-            out += (f'<rect class="st" style="animation-delay:{i * .9}s" x="{x + i * step}" y="{y}" width="{w}" height="78" rx="12" fill="{CARD}" stroke="#FFF" stroke-width="2"/>'
-                    + text(cx, y + 35, label, 18, "display", anchor="middle") + text(cx, y + 58, sub, 14, fill=MUTED, anchor="middle"))
-        return out
-    css = "@keyframes p{0%{stroke-dashoffset:.5}50%,100%{stroke-dashoffset:-1}}.p{stroke-dasharray:.5 2;stroke-dashoffset:.5;animation:p 2.7s ease-in-out infinite}@keyframes st{0%,45%,100%{fill:#0B090A;transform:none}15%{fill:#5E0412;transform:translateY(-7px)}}.st{animation:st 2.7s ease-in-out infinite}"
-    copy = "Predicts mileage, then uses that prediction to estimate the trip fare, in one chained ML pipeline."
-    labels = ["Machine learning", "Chained pipeline"]
-    body = (chain(400, 86) + text(28, 74, "Delta", 34, "display")
-            + paragraph(28, 110, copy, 17, 320, fill="#FFE3E6") + tags(28, 196, labels))
-    save("project-delta.svg", card(FULL, 250, body, f"Delta. {copy}", css, theme="red"))
-    ptile("project-delta-small.svg", "Delta", copy, chain(24, 54, 100, 32), labels, css, "red")
-
-    # PlanSphere: three event passes
-    art = glow(206, 90, 180, "warm")
-    for i, (label, rot, x, tint) in enumerate([("Conference", -8, 94, DATA), ("Sports", 8, 318, DATA), ("Fest", 0, 206, DESIGN)]):
-        art += (f'<g transform="translate({x} {92 - (8 if i == 2 else 0)}) rotate({rot})"><g class="k" style="animation-delay:{-i * .8}s"><path d="M-52 -56h104v78a7 7 0 0 0 0 14v20h-104v-20a7 7 0 0 0 0 -14z" fill="{CARD}" stroke="{tint}" stroke-width="1.5"/>'
-                f'<path d="M-42 29H42" stroke="{WIRE}" stroke-width="1.5" stroke-dasharray="4 4"/><circle cy="-24" r="13" fill="{tint}" opacity=".9"/>'
-                + text(0, 11, label, 15, "strong", anchor="middle") + "</g></g>")
-    ptile("project-plansphere.svg", "PlanSphere", "A platform for running college events: conferences, fests and sports.", art, ["Events", "Web platform"],
-          "@keyframes k{0%,100%{transform:translateY(7px) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}.k{animation:k 2.8s ease-in-out infinite}")
-
-    # Durgazoid: still being drawn
-    art = glow(206, 90, 170, "cool")
-    for i, r in enumerate((62, 44, 26)):
-        pts = " ".join(f"{206 + r * math.cos(math.tau * k / 6 + i * .5):.1f},{92 + r * math.sin(math.tau * k / 6 + i * .5):.1f}" for k in range(6))
-        art += (f'<polygon points="{pts}" fill="none" stroke="{WIRE}" stroke-width="2"/>'
-                f'<polygon class="d" style="animation-delay:{i * .5}s" pathLength="1" points="{pts}" fill="none" stroke="{DESIGN if i == 1 else DATA}" stroke-width="2"/>')
-    art = art.replace("<polygon", '<g class="sp"><polygon', 1) + "</g>"
-    ptile("project-durgazoid.svg", "Durgazoid", "In active development. More to share once it’s ready.", art, ["In progress"],
-          "@keyframes d{0%{stroke-dashoffset:1}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}.d{stroke-dasharray:1;animation:d 4s ease-in-out infinite}@keyframes sp{to{transform:rotate(360deg)}}.sp{transform-origin:206px 92px;animation:sp 14s linear infinite}")
-
-    # Freelancer delivery: a file handed across
-    def pane(x, tint):
-        return (f'<rect x="{x}" y="36" width="116" height="112" rx="12" fill="{CARD}" stroke="{WIRE}"/><circle cx="{x + 22}" cy="58" r="8" fill="{tint}"/>'
-                f'<rect x="{x + 38}" y="54" width="56" height="8" rx="4" fill="{FAINT}"/>')
-    art = glow(206, 90, 180, "cool") + pane(70, DATA) + pane(226, DESIGN) + (
-        f'<path d="M186 108H226" stroke="{WIRE}" stroke-width="2" stroke-dasharray="4 4"/>'
-        f'<rect x="248" y="80" width="72" height="54" rx="8" fill="none" stroke="{WIRE}" stroke-width="1.5" stroke-dasharray="4 4"/>'
-        f'<g class="f"><rect x="248" y="80" width="72" height="54" rx="8" fill="{LIFT}" stroke="{DATA}" stroke-width="1.5"/>'
-        f'<path d="M272 108l8 8 16-17" fill="none" stroke="{DESIGN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>')
-    ptile("project-freelance.svg", "Freelancer delivery", "A project-delivery workflow built for freelancers.", art, ["Workflow"],
-          "@keyframes f{0%,15%{transform:translateX(-156px)}45%,85%{transform:none;opacity:1}95%{transform:none;opacity:0}96%{transform:translateX(-156px);opacity:0}100%{transform:translateX(-156px);opacity:1}}.f{animation:f 3.6s ease-in-out infinite}")
-
-    # QR catalog: a real code that opens the GitHub profile
-    rows = load("qr.json")
-    n = len(rows)
-    s = 116 / n
-    d = "".join(f"M{148 + x * s:.2f} {34 + y * s:.2f}h{s:.2f}v{s:.2f}h-{s:.2f}z" for y, r in enumerate(rows) for x, c in enumerate(r) if c == "1")
-    art = glow(206, 90, 180, "warm") + f'<rect x="138" y="24" width="136" height="136" rx="12" fill="{TEXT}"/><path d="{d}" fill="{CARD}" shape-rendering="crispEdges"/><rect class="sc" x="130" y="26" width="152" height="4" rx="2" fill="{DATA}"/>'
-    ptile("project-qr.svg", "QR catalog", "An open-source tool that puts a catalog behind a QR code.", art, ["Open source"],
-          "@keyframes sc{0%,100%{transform:none}50%{transform:translateY(128px)}}.sc{animation:sc 2.8s ease-in-out infinite}")
-
-
-def tags(x, y, labels):
-    out = ""
-    for t in labels:
-        w = width(t, 14, "strong") + 22
-        out += f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="28" rx="8" fill="{LIFT}" stroke="{LINE}"/>' + text(x + 11, y + 19, t, 14, "strong", MUTED)
-        x += w + 8
-    return out
-
-
-def ptile(name, title, copy, art, labels, css="", theme="dark"):
-    _, _, _, ink, soft, _ = THEMES[theme]
-    h = 322
-    body = art + text(24, 204, title, 26, "display", ink) + paragraph(24, 232, copy, 15, HALF - 48, fill=soft) + tags(24, h - 48, labels)
-    save(name, card(HALF, h, body, f"{title}. {copy}", css, theme=theme))
-
-
 # ------------------------------------------------------------- connect
 def connect():
     for name, label, tint in [("linkedin", "LinkedIn", DATA), ("email", "Email", DESIGN), ("instagram", "Instagram", DESIGN),
@@ -296,5 +217,4 @@ if __name__ == "__main__":
     headings()
     bento()
     stack()
-    projects()
     connect()

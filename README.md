@@ -23,16 +23,6 @@
   <a href="mailto:surajitsadhukhan870@gmail.com"><img src="assets/about-collab.svg" width="416" alt="Open to collaborate on AI/ML apps, SaaS, IoT and open source. Glad of help with backends and deployment." /></a>
 </p>
 
-<p align="center"><img src="assets/heading-projects.svg" width="412" alt="Projects" /></p>
-
-<p align="center">
-  <a href="https://github.com/Suro026?tab=repositories"><picture><source media="(max-width: 600px)" srcset="assets/project-delta-small.svg" /><img src="assets/project-delta.svg" width="836" alt="Delta: predicts mileage, then uses that prediction to estimate the trip fare." /></picture></a>
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-plansphere.svg" width="416" alt="PlanSphere: a platform for running college events: conferences, fests and sports." /></a>
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-freelance.svg" width="416" alt="Freelancer delivery: a project-delivery workflow built for freelancers." /></a>
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-qr.svg" width="416" alt="QR catalog: an open-source tool that puts a catalog behind a QR code." /></a>
-  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-durgazoid.svg" width="416" alt="Durgazoid: in active development." /></a>
-</p>
-
 <p align="center"><img src="assets/heading-tools.svg" width="412" alt="Tools I use" /></p>
 
 <p align="center">
