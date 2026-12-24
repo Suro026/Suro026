@@ -17,12 +17,13 @@ import sys
 import urllib.request
 
 import ui
-from ui import DATA, DESIGN, LINE, MUTED, card, save, text
+from ui import DATA, LINE, MUTED, card, save, text
 
 API = "https://api.github.com/graphql"
 LOGIN = os.environ.get("PROFILE_LOGIN", "Suro026")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-PALETTE = [DATA, DESIGN, "#C9B8FF", "#5F74D9", "#D98A63", "#6F7890"]
+PALETTE = [DATA, "#FFFFFF", "#FF8A94", "#B3142A", "#D9CDD0", "#7D6B70"]
+SOFT = "#FFE3E6"  # copy on red
 
 CAL_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -165,34 +166,38 @@ def span(streak):
 
 
 def draw_stats(created, total, cur, lon, best):
-    rows = [("Current streak", f"{cur[0]} days", span(cur), DESIGN),
-            ("Longest streak", f"{lon[0]} days", span(lon), DATA),
-            ("Busiest day", f"{best[0]}", fmt(best[1], True) if best[1] else "None yet", DATA)]
-    body = '<circle cx="60" cy="20" r="220" fill="url(#cool)"/>'
+    rows = [("Current streak", f"{cur[0]} days", span(cur)),
+            ("Longest streak", f"{lon[0]} days", span(lon)),
+            ("Busiest day", f"{best[0]}", fmt(best[1], True) if best[1] else "None yet")]
+    body = ""
     body += text(24, 72, f"{total:,}", 52, "display", "url(#num)")
-    body += text(24, 100, f"contributions since {fmt(created, True)}", 15, fill=MUTED)
-    for i, (label, value, when, tint) in enumerate(rows):
+    body += text(24, 100, f"contributions since {fmt(created, True)}", 15, fill=SOFT)
+    for i, (label, value, when) in enumerate(rows):
         y = 150 + i * 46
-        body += f'<path d="M24 {y - 28}H388" stroke="{LINE}"/>'
-        body += f'<circle cx="29" cy="{y - 5}" r="4" fill="{tint}"/>' + text(42, y, label, 15, fill=MUTED)
-        body += text(230, y, value, 17, "strong", anchor="end") + text(388, y, when, 14, fill=MUTED, anchor="end")
-    defs = (f'<linearGradient id="num" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{DATA}"/>'
-            f'<stop offset="1" stop-color="{DESIGN}"/></linearGradient>')
+        body += f'<path d="M24 {y - 28}H388" stroke="#FF6B7A"/>'
+        body += f'<circle class="z" style="animation-delay:{i * .4}s" cx="29" cy="{y - 5}" r="4" fill="#FFF"/><circle cx="29" cy="{y - 5}" r="4" fill="#FFF"/>' + text(42, y, label, 15, fill=SOFT)
+        body += text(230, y, value, 17, "strong", anchor="end") + text(388, y, when, 14, fill=SOFT, anchor="end")
+    # A dark band sweeps through the big number
+    defs = ('<linearGradient id="num" gradientUnits="objectBoundingBox" x1="0" y1="0" x2=".6" y2="0"><stop offset="0" stop-color="#FFF"/><stop offset=".5" stop-color="#FF97A2"/><stop offset="1" stop-color="#FFF"/>'
+            '<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1.4 0" dur="2.6s" repeatCount="indefinite"/></linearGradient>')
+    css = "@keyframes z{from{r:4px;opacity:1}to{r:13px;opacity:0}}.z{animation:z 1.8s ease-out infinite}"
     alt = f"{total:,} contributions. " + ". ".join(f"{r[0]}: {r[1]}, {r[2]}" for r in rows)
-    save("stats.svg", card(412, 268, body, alt, "", defs))
+    save("stats.svg", card(412, 268, body, alt, css, defs, "red"))
 
 
 def draw_languages(langs):
-    body = '<circle cx="380" cy="20" r="220" fill="url(#warm)"/>' + text(24, 42, "Most used languages", 20, "display")
+    body = '<circle cx="380" cy="20" r="220" fill="url(#cool)"/>' + text(24, 42, "Most used languages", 20, "display")
     top = max((p for _, p in langs), default=1)
     for i, (name, pct) in enumerate(langs):
         y = 82 + i * 32
         w = max(4, 190 * pct / top)
         body += text(24, y, name, 15, "strong") + f'<rect x="130" y="{y - 10}" width="190" height="10" rx="5" fill="{LINE}" opacity=".6"/>'
         body += f'<rect class="b" style="animation-delay:{i * .08:.2f}s" x="130" y="{y - 10}" width="{w:.1f}" height="10" rx="5" fill="{PALETTE[i % 6]}"/>'
+        body += f'<clipPath id="c{i}"><rect x="130" y="{y - 10}" width="{w:.1f}" height="10" rx="5"/></clipPath><g clip-path="url(#c{i})"><rect class="sh" style="animation-delay:{i * .15:.2f}s" x="80" y="{y - 10}" width="46" height="10" fill="url(#shine)"/></g>'
         body += text(388, y, f"{pct:.1f}%", 15, fill=MUTED, anchor="end")
-    css = "@keyframes b{from{transform:scaleX(0)}}.b{transform-box:fill-box;transform-origin:left;animation:b 1s cubic-bezier(.16,1,.3,1) both}"
-    save("languages.svg", card(412, 268, body, "Most used languages: " + ", ".join(f"{n} {p:.1f}%" for n, p in langs), css))
+    css = "@keyframes b{from{transform:scaleX(0)}}.b{transform-box:fill-box;transform-origin:left;animation:b 1s cubic-bezier(.16,1,.3,1) both}@keyframes sh{0%,20%{transform:none}90%,100%{transform:translateX(250px)}}.sh{animation:sh 2.4s ease-in-out infinite}"
+    defs = f'<linearGradient id="shine"><stop offset="0" stop-color="{DATA}" stop-opacity="0"/><stop offset=".5" stop-color="#5A0A16"/><stop offset="1" stop-color="{DATA}" stop-opacity="0"/></linearGradient>'
+    save("languages.svg", card(412, 268, body, "Most used languages: " + ", ".join(f"{n} {p:.1f}%" for n, p in langs), css, defs))
 
 
 def draw_activity(days, name, w, count):
@@ -205,7 +210,7 @@ def draw_activity(days, name, w, count):
     peak = max(max(n for _, n in weeks), 1)
     x0, x1, base, top = 24, w - 24, 206, 84
     step = (x1 - x0) / count
-    body = f'<circle cx="120" cy="250" r="300" fill="url(#cool)"/><circle cx="{w - 76}" cy="80" r="280" fill="url(#warm)"/>'
+    body = f'<circle cx="120" cy="250" r="300" fill="url(#cool)"/><circle cx="{w - 76}" cy="80" r="280" fill="url(#cool)"/>'
     body += text(x0, 42, "Contributions per week", 20, "display")
     body += text(x1, 42, f"Peak: {peak}", 15, fill=MUTED, anchor="end")
     body += f'<path d="M{x0} {base + .5}H{x1}" stroke="{LINE}"/><g fill="url(#span)">'
@@ -215,7 +220,7 @@ def draw_activity(days, name, w, count):
         h = (base - top) * n / peak
         if n:
             h = max(h, 3)
-            body += f'<rect class="w" style="animation-delay:{i * .012:.2f}s" x="{x + 2:.1f}" y="{base - h:.1f}" width="{step - 4:.1f}" height="{h:.1f}" rx="{min(3, h / 2):.1f}"/>'
+            body += f'<rect class="w" style="animation-delay:{i * .012:.2f}s,{i * 1.8 / count:.2f}s" x="{x + 2:.1f}" y="{base - h:.1f}" width="{step - 4:.1f}" height="{h:.1f}" rx="{min(3, h / 2):.1f}"/>'
         if end.month != month:
             if month is not None and x - label_x > 40 and x < x1 - 26:
                 labels += text(x + 2, 230, f"{end:%b}", 14, fill=MUTED)
@@ -223,8 +228,8 @@ def draw_activity(days, name, w, count):
             month = end.month
     body += "</g>" + labels
     defs = (f'<linearGradient id="span" gradientUnits="userSpaceOnUse" x1="{x0}" y1="0" x2="{x1}" y2="0"><stop offset="0" stop-color="{DATA}"/>'
-            f'<stop offset="1" stop-color="{DESIGN}"/></linearGradient>')
-    css = "@keyframes w{from{transform:scaleY(0)}}.w{transform-box:fill-box;transform-origin:bottom;animation:w .9s cubic-bezier(.16,1,.3,1) both}"
+            f'<stop offset="1" stop-color="{DATA}"/></linearGradient>')
+    css = "@keyframes w{from{transform:scaleY(0)}}.w{transform-box:fill-box;transform-origin:bottom;animation:w .9s cubic-bezier(.16,1,.3,1) both,pl 3.2s ease-in-out infinite}@keyframes pl{0%,40%,100%{fill:#FF2E43}18%{fill:#FFF}}"
     save(name, card(w, 250, body, f"Contributions per week over the last {count} weeks. Peak week: {peak}.", css, defs))
 
 
