@@ -10,15 +10,14 @@ from html import escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "assets")
 
-# Red, white and black.
-CARD, LIFT, LINE = "#0B090A", "#1A1214", "#3A2A2E"
-TEXT, MUTED, FAINT = "#FFFFFF", "#BDB1B4", "#75666A"
-DATA, DESIGN = "#FF2E43", "#FFFFFF"
+# Light theme: white cards, near-black ink, red accents.
+CARD, LIFT, LINE = "#FFFFFF", "#FFF1F2", "#EBD5D8"
+TEXT, MUTED, FAINT = "#14090B", "#5C4A4E", "#CDB9BD"
+DATA, DESIGN = "#E5172F", "#14090B"
 # face top, face bottom, edge, title, copy, beam
 THEMES = {
-    "dark": ("#1A1113", CARD, LINE, TEXT, MUTED, DATA),
+    "light": ("#FFFFFF", "#FFF6F7", LINE, TEXT, MUTED, DATA),
     "red": ("#E5172F", "#A3081D", "#FF6B7A", "#FFFFFF", "#FFE3E6", "#FFFFFF"),
-    "white": ("#FFFFFF", "#F0E6E7", "#FFFFFF", "#14090B", "#5C4A4E", DATA),
 }
 
 with open(os.path.join(HERE, "glyphs.json"), encoding="utf-8") as _f:
@@ -64,7 +63,7 @@ def paragraph(x, y, s, size, max_w, leading=1.45, fill=MUTED):
                    for i, ln in enumerate(wrap(s, size, max_w)))
 
 
-def card(w, h, body, title, css="", defs="", theme="dark"):
+def card(w, h, body, title, css="", defs="", theme="light"):
     """A panel with a light that keeps running around its edge. `title` is the accessible name."""
     top, bottom, edge, _, _, beam = THEMES[theme]
     pace, start = 5 + (w + h) / 400, -(sum(map(ord, title)) % 50) / 10
@@ -73,8 +72,8 @@ def card(w, h, body, title, css="", defs="", theme="dark"):
 <title>{escape(title)}</title>
 <defs>
 <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset=".8" stop-color="{bottom}"/></linearGradient>
-<radialGradient id="cool"><stop offset="0" stop-color="{DATA}" stop-opacity=".34"/><stop offset="1" stop-color="{DATA}" stop-opacity="0"/></radialGradient>
-<radialGradient id="warm"><stop offset="0" stop-color="#FF8A94" stop-opacity=".2"/><stop offset="1" stop-color="#FF8A94" stop-opacity="0"/></radialGradient>
+<radialGradient id="cool"><stop offset="0" stop-color="{DATA}" stop-opacity=".2"/><stop offset="1" stop-color="{DATA}" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="#FF8A94" stop-opacity=".22"/><stop offset="1" stop-color="#FF8A94" stop-opacity="0"/></radialGradient>
 <clipPath id="clip"><rect width="{w}" height="{h}" rx="18"/></clipPath>
 {defs}</defs>
 <style>@keyframes beam{{to{{stroke-dashoffset:-100}}}}.beam{{animation:beam {pace:.1f}s linear {start}s infinite}}{css}</style>

@@ -2,8 +2,8 @@
 <title>Tools: JavaScript, TypeScript, Next.js, HTML, Flutter, Dart, Python, Node.js, FastAPI, Django, Flask, Express, MongoDB, Supabase, Java, C, PyTorch, TensorFlow</title>
 <defs>
 <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5172F"/><stop offset=".8" stop-color="#A3081D"/></linearGradient>
-<radialGradient id="cool"><stop offset="0" stop-color="#FF2E43" stop-opacity=".34"/><stop offset="1" stop-color="#FF2E43" stop-opacity="0"/></radialGradient>
-<radialGradient id="warm"><stop offset="0" stop-color="#FF8A94" stop-opacity=".2"/><stop offset="1" stop-color="#FF8A94" stop-opacity="0"/></radialGradient>
+<radialGradient id="cool"><stop offset="0" stop-color="#E5172F" stop-opacity=".2"/><stop offset="1" stop-color="#E5172F" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="#FF8A94" stop-opacity=".22"/><stop offset="1" stop-color="#FF8A94" stop-opacity="0"/></radialGradient>
 <clipPath id="clip"><rect width="836" height="62" rx="18"/></clipPath>
 </defs>
 <style>@keyframes beam{to{stroke-dashoffset:-100}}.beam{animation:beam 7.2s linear -2.9s infinite}@keyframes t{to{transform:translateX(-2145.8px)}}.t{animation:t 32s linear infinite}</style>

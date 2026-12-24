@@ -22,7 +22,7 @@ from ui import DATA, LINE, MUTED, card, save, text
 API = "https://api.github.com/graphql"
 LOGIN = os.environ.get("PROFILE_LOGIN", "Suro026")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-PALETTE = [DATA, "#FFFFFF", "#FF8A94", "#B3142A", "#D9CDD0", "#7D6B70"]
+PALETTE = [DATA, "#14090B", "#FF7683", "#8E0A1C", "#A89297", "#CDB9BD"]
 SOFT = "#FFE3E6"  # copy on red
 
 CAL_QUERY = """
@@ -176,7 +176,7 @@ def draw_stats(created, total, cur, lon, best):
         y = 150 + i * 46
         body += f'<path d="M24 {y - 28}H388" stroke="#FF6B7A"/>'
         body += f'<circle class="z" style="animation-delay:{i * .4}s" cx="29" cy="{y - 5}" r="4" fill="#FFF"/><circle cx="29" cy="{y - 5}" r="4" fill="#FFF"/>' + text(42, y, label, 15, fill=SOFT)
-        body += text(230, y, value, 17, "strong", anchor="end") + text(388, y, when, 14, fill=SOFT, anchor="end")
+        body += text(230, y, value, 17, "strong", "#FFF", anchor="end") + text(388, y, when, 14, fill=SOFT, anchor="end")
     # A dark band sweeps through the big number
     defs = ('<linearGradient id="num" gradientUnits="objectBoundingBox" x1="0" y1="0" x2=".6" y2="0"><stop offset="0" stop-color="#FFF"/><stop offset=".5" stop-color="#FF97A2"/><stop offset="1" stop-color="#FFF"/>'
             '<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1.4 0" dur="2.6s" repeatCount="indefinite"/></linearGradient>')
@@ -196,7 +196,7 @@ def draw_languages(langs):
         body += f'<clipPath id="c{i}"><rect x="130" y="{y - 10}" width="{w:.1f}" height="10" rx="5"/></clipPath><g clip-path="url(#c{i})"><rect class="sh" style="animation-delay:{i * .15:.2f}s" x="80" y="{y - 10}" width="46" height="10" fill="url(#shine)"/></g>'
         body += text(388, y, f"{pct:.1f}%", 15, fill=MUTED, anchor="end")
     css = "@keyframes b{from{transform:scaleX(0)}}.b{transform-box:fill-box;transform-origin:left;animation:b 1s cubic-bezier(.16,1,.3,1) both}@keyframes sh{0%,20%{transform:none}90%,100%{transform:translateX(250px)}}.sh{animation:sh 2.4s ease-in-out infinite}"
-    defs = f'<linearGradient id="shine"><stop offset="0" stop-color="{DATA}" stop-opacity="0"/><stop offset=".5" stop-color="#5A0A16"/><stop offset="1" stop-color="{DATA}" stop-opacity="0"/></linearGradient>'
+    defs = f'<linearGradient id="shine"><stop offset="0" stop-color="{DATA}" stop-opacity="0"/><stop offset=".5" stop-color="#FFF" stop-opacity=".75"/><stop offset="1" stop-color="{DATA}" stop-opacity="0"/></linearGradient>'
     save("languages.svg", card(412, 268, body, "Most used languages: " + ", ".join(f"{n} {p:.1f}%" for n, p in langs), css, defs))
 
 
@@ -229,7 +229,7 @@ def draw_activity(days, name, w, count):
     body += "</g>" + labels
     defs = (f'<linearGradient id="span" gradientUnits="userSpaceOnUse" x1="{x0}" y1="0" x2="{x1}" y2="0"><stop offset="0" stop-color="{DATA}"/>'
             f'<stop offset="1" stop-color="{DATA}"/></linearGradient>')
-    css = "@keyframes w{from{transform:scaleY(0)}}.w{transform-box:fill-box;transform-origin:bottom;animation:w .9s cubic-bezier(.16,1,.3,1) both,pl 3.2s ease-in-out infinite}@keyframes pl{0%,40%,100%{fill:#FF2E43}18%{fill:#FFF}}"
+    css = "@keyframes w{from{transform:scaleY(0)}}.w{transform-box:fill-box;transform-origin:bottom;animation:w .9s cubic-bezier(.16,1,.3,1) both,pl 3.2s ease-in-out infinite}@keyframes pl{0%,40%,100%{fill:#E5172F}18%{fill:#14090B}}"
     save(name, card(w, 250, body, f"Contributions per week over the last {count} weeks. Peak week: {peak}.", css, defs))
 
 

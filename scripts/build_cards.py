@@ -12,7 +12,7 @@ from ui import (CARD, THEMES, DATA, DESIGN, FAINT, HERE, LIFT, LINE, MUTED, TEXT
                 card, paragraph, save, text, width, wrap)
 
 HALF, FULL = 412, 836
-WIRE = "#6B4A51"  # line art inside the pictures
+WIRE = "#D3B4BA"  # line art inside the pictures
 
 
 def load(name):
@@ -82,10 +82,10 @@ def hero(name, w, pitch, ox, oy, inset, sizes):
         for x in (x0, x1) for yy in (y0, y1)) + "</g>")
     body.append(cursor(round(x1 + 3), round(y1 + 3), DATA, "cur"))
     body.append(copy)
-    # White letters with a red band sweeping through them
+    # Black letters with a red band sweeping through them
     band = w * .55
     defs = (f'<linearGradient id="name" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{band:.0f}" y2="{band * .25:.0f}">'
-            f'<stop offset="0" stop-color="#FFF"/><stop offset=".35" stop-color="{DATA}"/><stop offset=".65" stop-color="{DATA}"/><stop offset="1" stop-color="#FFF"/>'
+            f'<stop offset="0" stop-color="{TEXT}"/><stop offset=".35" stop-color="{DATA}"/><stop offset=".65" stop-color="{DATA}"/><stop offset="1" stop-color="{TEXT}"/>'
             f'<animateTransform attributeName="gradientTransform" type="translate" values="{-band * 1.2:.0f} 0;{w * 1.1:.0f} 0" dur="5.5s" repeatCount="indefinite"/></linearGradient>')
     save(name, card(w, h, "\n".join(body),
          "Surajit Sadhukhan. I design interfaces and train the models behind them. "
@@ -111,12 +111,12 @@ def headings():
         # The label sits on its own red plate so it reads on GitHub's light and dark pages
         save(f"heading-{name}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="412" height="68" viewBox="0 0 412 68" role="img" aria-label="{label}">
 <style>@keyframes h{{0%{{stroke-dashoffset:.4}}70%,100%{{stroke-dashoffset:-1}}}}.h{{stroke-dasharray:.4 2;animation:h 2.6s ease-in-out infinite}}</style>
-{lines}<rect x="{206 - half + 6:.1f}" y="8" width="{2 * half - 12:.1f}" height="52" rx="14" fill="#D5122A"/>{text(206, 45, label, 32, "display", anchor="middle")}</svg>
+{lines}<rect x="{206 - half + 6:.1f}" y="8" width="{2 * half - 12:.1f}" height="52" rx="14" fill="#D5122A"/>{text(206, 45, label, 32, "display", "#FFF", anchor="middle")}</svg>
 ''')
 
 
 # --------------------------------------------------------------- bento
-def tile(name, title, copy, art, css="", w=HALF, h=272, theme="dark"):
+def tile(name, title, copy, art, css="", w=HALF, h=272, theme="light"):
     _, _, _, ink, soft, _ = THEMES[theme]
     body = art + text(24, h - 72, title, 24, "display", ink) + paragraph(24, h - 44, copy, 15, w - 48, fill=soft)
     save(name, card(w, h, body, f"{title}. {copy}", css, theme=theme))
@@ -145,7 +145,7 @@ def bento():
     for i, (x, ys) in enumerate(cols):
         art += "".join(f'<circle class="n" style="animation-delay:{i * .35:.2f}s" cx="{x}" cy="{y}" r="7" fill="{CARD}" stroke="{DESIGN if i == 3 else DATA}" stroke-width="2"/>' for y in ys)
     tile("about-ml.svg", "Machine learning", "Studying advanced ML, computer vision and AI agents, with FastAPI and Flask.", art,
-         "@keyframes sig{0%{stroke-dashoffset:.25}90%,100%{stroke-dashoffset:-1}}@keyframes n{0%,60%,100%{fill:#0B090A}25%{fill:#FF2E43}}.n{animation:n 2.4s linear infinite}.sig{stroke-dasharray:.25 2;stroke-dashoffset:.25;animation:sig 2.4s linear infinite}")
+         "@keyframes sig{0%{stroke-dashoffset:.25}90%,100%{stroke-dashoffset:-1}}@keyframes n{0%,60%,100%{fill:#FFF}25%{fill:#E5172F}}.n{animation:n 2.4s linear infinite}.sig{stroke-dasharray:.25 2;stroke-dashoffset:.25;animation:sig 2.4s linear infinite}")
 
     # Team NovaX: people orbiting one build
     art = glow(206, 88, 150, "cool") + f'<circle cx="206" cy="90" r="58" fill="none" stroke="{WIRE}"/><circle class="pg" cx="206" cy="90" r="20" fill="none" stroke="{DATA}" stroke-width="2"/><circle class="pg" style="animation-delay:-1.5s" cx="206" cy="90" r="20" fill="none" stroke="{DATA}" stroke-width="2"/><g class="orb">'
@@ -159,11 +159,11 @@ def bento():
 
     # Collaboration: two shapes that fit
     art = f'''
-<path class="l" d="M110 48h86v26a16 16 0 0 1 0 32v26h-86z" fill="{DATA}" stroke="{DATA}" stroke-width="2" stroke-linejoin="round"/>
+<path class="l" d="M110 48h86v26a16 16 0 0 1 0 32v26h-86z" fill="#FFF" stroke="#FFF" stroke-width="2" stroke-linejoin="round"/>
 <path class="r" d="M302 48h-106v26a16 16 0 0 1 0 32v26h106z" fill="#14090B" stroke="#14090B" stroke-width="2" stroke-linejoin="round"/>'''
     tile("about-collab.svg", "Open to collaborate", "AI/ML apps, SaaS, IoT and open source. Glad of help with backends and deployment.", art,
          "@keyframes l{0%,15%,100%{transform:translateX(-40px)}45%,75%{transform:none}}@keyframes r{0%,15%,100%{transform:translateX(40px)}45%,75%{transform:none}}"
-         ".l{animation:l 3.6s ease-in-out infinite}.r{animation:r 3.6s ease-in-out infinite}", theme="white")
+         ".l{animation:l 3.6s ease-in-out infinite}.r{animation:r 3.6s ease-in-out infinite}", theme="red")
 
 
 # --------------------------------------------------------------- stack
@@ -190,14 +190,14 @@ def stack():
                 out += f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="38" rx="10" fill="{CARD}" stroke="{LINE}"/><rect class="on" {lit} x="{x:.1f}" y="{y}" width="{w:.1f}" height="38" rx="10" fill="#E5172F" opacity="0"/>'
                 if icon:
                     out += f'<path class="ic" {lit} transform="translate({x + 13:.1f} {y + 10.5}) scale(.7083)" fill="{DATA}" d="{icon}"/>'
-                out += text(x + (38 if icon else 14), y + 24.5, t, 15, "strong")
+                out += text(x + (38 if icon else 14), y + 24.5, t, 15, "strong", attrs=f'class="tx" {lit}')
                 x += w + 8
             drawn.append((name, title, tools, out, y + 38 + 24))
         h = max(d[4] for d in drawn)
         for name, title, tools, out, _ in drawn:
             body = glow(HALF - 30, 0, 200, "cool") + text(24, 42, title, 20, "display") + out
             save(name, card(HALF, h, body, f"{title}: {', '.join(tools)}",
-                 "@keyframes on{0%,22%,100%{opacity:0}6%,14%{opacity:1}}.on{animation:on 4s linear infinite}@keyframes ic{0%,22%,100%{fill:#FF2E43}6%,14%{fill:#FFF}}.ic{animation:ic 4s linear infinite}"))
+                 "@keyframes on{0%,22%,100%{opacity:0}6%,14%{opacity:1}}.on{animation:on 4s linear infinite}@keyframes ic{0%,22%,100%{fill:#E5172F}6%,14%{fill:#FFF}}.ic{animation:ic 4s linear infinite}@keyframes tx{0%,22%,100%{fill:#14090B}6%,14%{fill:#FFF}}.tx{animation:tx 4s linear infinite}"))
 
 
 # ------------------------------------------------------------- connect
@@ -205,8 +205,9 @@ def connect():
     for name, label, tint in [("linkedin", "LinkedIn", DATA), ("email", "Email", DESIGN), ("instagram", "Instagram", DESIGN),
                               ("stackoverflow", "Stack Overflow", DATA), ("coffee", "Buy me a coffee", DESIGN)]:
         w = round(width(label, 16, "strong") + 52)
+        ink = "#FFF" if tint == DATA else DATA
         save(f"link-{name}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="46" viewBox="0 0 {w} 46" role="img" aria-label="{label}">
-<rect x=".5" y=".5" width="{w - 1}" height="45" rx="22.5" fill="{"#D5122A" if tint == DATA else CARD}" stroke="{DATA}"/><style>@keyframes z{{from{{r:4px;opacity:1}}to{{r:14px;opacity:0}}}}.z{{animation:z 1.8s ease-out infinite}}</style><circle class="z" cx="22" cy="23" r="4" fill="#FFF"/><circle cx="22" cy="23" r="4.5" fill="#FFF"/>{text(36, 28.5, label, 16, "strong")}</svg>
+<rect x=".5" y=".5" width="{w - 1}" height="45" rx="22.5" fill="{"#D5122A" if tint == DATA else CARD}" stroke="{DATA}"/><style>@keyframes z{{from{{r:4px;opacity:1}}to{{r:14px;opacity:0}}}}.z{{animation:z 1.8s ease-out infinite}}</style><circle class="z" cx="22" cy="23" r="4" fill="{ink}"/><circle cx="22" cy="23" r="4.5" fill="{ink}"/>{text(36, 28.5, label, 16, "strong", "#FFF" if tint == DATA else TEXT)}</svg>
 ''')
 
 
