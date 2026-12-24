@@ -10,7 +10,11 @@
   <a href="https://buymeacoffee.com/surajitsadu"><img src="assets/link-coffee.svg" height="46" alt="Buy me a coffee" /></a>
 </p>
 
-<h3 align="center">What I do</h3>
+<p align="center">
+  <img src="assets/ticker.svg" width="836" alt="Scrolling list of the tools I use" />
+</p>
+
+<p align="center"><img src="assets/heading-what.svg" width="412" alt="What I do" /></p>
 
 <p align="center">
   <a href="https://github.com/Suro026"><img src="assets/about-design.svg" width="416" alt="Design: UI/UX and graphic design at GROO Agri, working in Figma and Canva." /></a>
@@ -19,7 +23,7 @@
   <a href="mailto:surajitsadhukhan870@gmail.com"><img src="assets/about-collab.svg" width="416" alt="Open to collaborate on AI/ML apps, SaaS, IoT and open source. Glad of help with backends and deployment." /></a>
 </p>
 
-<h3 align="center">Projects</h3>
+<p align="center"><img src="assets/heading-projects.svg" width="412" alt="Projects" /></p>
 
 <p align="center">
   <a href="https://github.com/Suro026?tab=repositories"><picture><source media="(max-width: 600px)" srcset="assets/project-delta-small.svg" /><img src="assets/project-delta.svg" width="836" alt="Delta: predicts mileage, then uses that prediction to estimate the trip fare." /></picture></a>
@@ -29,7 +33,7 @@
   <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-durgazoid.svg" width="416" alt="Durgazoid: in active development." /></a>
 </p>
 
-<h3 align="center">Tools I use</h3>
+<p align="center"><img src="assets/heading-tools.svg" width="412" alt="Tools I use" /></p>
 
 <p align="center">
   <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-frontend.svg" width="416" alt="Frontend and mobile: JavaScript, TypeScript, Next.js, HTML, Flutter, Dart" /></a>
@@ -38,7 +42,7 @@
   <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-ml.svg" width="416" alt="Machine learning: PyTorch, TensorFlow, scikit-learn, NumPy, pandas, SciPy, Matplotlib, R" /></a>
 </p>
 
-<h3 align="center">GitHub activity</h3>
+<p align="center"><img src="assets/heading-activity.svg" width="412" alt="GitHub activity" /></p>
 
 <p align="center">
   <a href="https://github.com/Suro026"><picture><source media="(max-width: 600px)" srcset="assets/activity-small.svg" /><img src="assets/activity.svg" width="836" alt="Contributions per week over the last year" /></picture></a>
@@ -47,5 +51,5 @@
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Suro026&style=flat-square&color=8EA2FF&label=profile+views" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=Suro026&style=flat-square&color=D5122A&label=profile+views" alt="Profile views" />
 </p>
