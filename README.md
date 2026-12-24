@@ -1,89 +1,51 @@
-<div align="center">
+<p align="center">
+  <a href="https://github.com/Suro026"><picture><source media="(max-width: 600px)" srcset="assets/hero-small.svg" /><img src="assets/hero.svg" width="836" alt="Surajit Sadhukhan. I design interfaces and train the models behind them. UI/UX and graphic design intern at GROO Agri, studying CSE (AI &amp; ML)." /></picture></a>
+</p>
 
-<img src="assets/hero.svg" width="100%" alt="Surajit Sadhukhan, sigil network banner" />
+<p align="center">
+  <a href="https://www.linkedin.com/in/surajit-sadhukhan-20059267s7/"><img src="assets/link-linkedin.svg" height="46" alt="LinkedIn" /></a>
+  <a href="mailto:surajitsadhukhan870@gmail.com"><img src="assets/link-email.svg" height="46" alt="Email" /></a>
+  <a href="https://instagram.com/_.suro_"><img src="assets/link-instagram.svg" height="46" alt="Instagram" /></a>
+  <a href="https://stackoverflow.com/users/29462529"><img src="assets/link-stackoverflow.svg" height="46" alt="Stack Overflow" /></a>
+  <a href="https://buymeacoffee.com/surajitsadu"><img src="assets/link-coffee.svg" height="46" alt="Buy me a coffee" /></a>
+</p>
 
-<br/>
+<h3 align="center">What I do</h3>
 
-<img src="https://img.shields.io/badge/STATUS-BUILDING_IN_PUBLIC-05060D?style=flat-square&labelColor=0A0E1A&color=FFC75F" alt="status" />
-<img src="https://img.shields.io/badge/OPEN_TO-COLLABORATION-05060D?style=flat-square&labelColor=0A0E1A&color=FF7A18" alt="open to collaboration" />
-<img src="https://img.shields.io/badge/TEAM-NOVAX-05060D?style=flat-square&labelColor=0A0E1A&color=FFE29A" alt="team NovaX" />
+<p align="center">
+  <a href="https://github.com/Suro026"><img src="assets/about-design.svg" width="416" alt="Design: UI/UX and graphic design at GROO Agri, working in Figma and Canva." /></a>
+  <a href="https://github.com/Suro026"><img src="assets/about-ml.svg" width="416" alt="Machine learning: studying advanced ML, computer vision and AI agents, with FastAPI and Flask." /></a>
+  <a href="https://github.com/Suro026"><img src="assets/about-team.svg" width="416" alt="Hackathons: led Team NovaX, and built NETRA, a hardware project." /></a>
+  <a href="mailto:surajitsadhukhan870@gmail.com"><img src="assets/about-collab.svg" width="416" alt="Open to collaborate on AI/ML apps, SaaS, IoT and open source. Glad of help with backends and deployment." /></a>
+</p>
 
-</div>
+<h3 align="center">Projects</h3>
 
-<br/>
+<p align="center">
+  <a href="https://github.com/Suro026?tab=repositories"><picture><source media="(max-width: 600px)" srcset="assets/project-delta-small.svg" /><img src="assets/project-delta.svg" width="836" alt="Delta: predicts mileage, then uses that prediction to estimate the trip fare." /></picture></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-plansphere.svg" width="416" alt="PlanSphere: a platform for running college events: conferences, fests and sports." /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-freelance.svg" width="416" alt="Freelancer delivery: a project-delivery workflow built for freelancers." /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-qr.svg" width="416" alt="QR catalog: an open-source tool that puts a catalog behind a QR code." /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/project-durgazoid.svg" width="416" alt="Durgazoid: in active development." /></a>
+</p>
 
-<img src="assets/chronicle.svg" width="100%" alt="Chronicle" />
+<h3 align="center">Tools I use</h3>
 
-<img src="assets/pulse.svg" width="100%" alt="Build pulse" />
+<p align="center">
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-frontend.svg" width="416" alt="Frontend and mobile: JavaScript, TypeScript, Next.js, HTML, Flutter, Dart" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-cloud.svg" width="416" alt="Cloud and design: Vercel, Netlify, Firebase, Figma, Canva" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-backend.svg" width="416" alt="Backend and data: Python, Node.js, FastAPI, Django, Flask, Express, MongoDB, Supabase, Java, C" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/stack-ml.svg" width="416" alt="Machine learning: PyTorch, TensorFlow, scikit-learn, NumPy, pandas, SciPy, Matplotlib, R" /></a>
+</p>
 
-## ◈ The Sanctum · `whoami`
+<h3 align="center">GitHub activity</h3>
 
-```ts
-const surajit = {
-  role:       "CSE (AI & ML) · UI/UX & Graphic Design Intern @ GROO Agri",
-  bound:      ["Delta", "PlanSphere", "Durgazoid", "Freelancer delivery platform", "QR catalog (open source)"],
-  studying:   ["Advanced ML", "FastAPI · Flask", "Computer Vision", "AI agents", "Database design"],
-  feats:      "Led Team NovaX · forged NETRA (hardware)",
-  seekingAid: ["Backend architecture", "Production AI/ML", "Deployment", "Scalable databases"],
-  openTo:     ["AI/ML apps", "SaaS", "IoT", "Open source", "Developer platforms"],
-  askMeAbout: ["Delta's chained ML pipeline", "Figma & Canva", "Hackathons", "Idea → product"],
-};
-```
+<p align="center">
+  <a href="https://github.com/Suro026"><picture><source media="(max-width: 600px)" srcset="assets/activity-small.svg" /><img src="assets/activity.svg" width="836" alt="Contributions per week over the last year" /></picture></a>
+  <a href="https://github.com/Suro026"><img src="assets/stats.svg" width="416" alt="Total contributions, current streak, longest streak and busiest day" /></a>
+  <a href="https://github.com/Suro026?tab=repositories"><img src="assets/languages.svg" width="416" alt="Most used languages" /></a>
+</p>
 
-## ✦ The Spell Book
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=c,dart,java,html,r,py,ts,django,fastapi,express,flask,flutter,nextjs,nodejs,firebase,mongodb,supabase,netlify,vercel,figma,canva,pandas,tensorflow,pytorch,sklearn,numpy,scipy,matplotlib&theme=dark&perline=10" alt="Tech stack" />
-
-<br/><br/>
-
-<img src="assets/orbit.svg" width="640" alt="Relic circle" />
-
-</div>
-
-## ✦ Active Spells
-
-| | Spell | What it does |
-|:-:|:--|:--|
-| 🧠 | **Delta** | ML-powered mileage and trip-fare prediction, built as a chained ML pipeline |
-| 🎪 | **PlanSphere** | College events platform: Conference, Fest and Sports |
-| 🏗️ | **Durgazoid** | In active development |
-| 💼 | **Freelancer delivery platform** | Project-delivery workflow for freelancers |
-| 📦 | **QR catalog tool** | Independent open-source project |
-
-<div align="center">
-
-### ⚡ Current Incantation
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=800&color=FFC75F&center=true&vCenter=true&multiline=true&width=820&height=80&lines=Building+AI+%2F+ML+systems+that+actually+ship;Designing+interfaces+that+feel+right;Turning+ambitious+ideas+into+real+products;Opening+portals+between+idea+and+product" alt="Current incantation" />
-
-</div>
-
-<div align="center">
-
-## ✦ The Record · GitHub
-
-<img src="assets/stats.svg" width="820" alt="GitHub record: contributions, streaks and languages" />
-
-</div>
-
-<img src="assets/portal.svg" width="100%" alt="Portal" />
-
-## ☉ The Portal · Connect
-
-<div align="center">
-
-[![Instagram](https://img.shields.io/badge/Instagram-05060D?style=for-the-badge&logo=instagram&logoColor=FFC75F&labelColor=0A0E1A)](https://instagram.com/_.suro_)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-05060D?style=for-the-badge&logo=linkedin&logoColor=FFC75F&labelColor=0A0E1A)](https://www.linkedin.com/in/surajit-sadhukhan-20059267s7/)
-[![Stack Overflow](https://img.shields.io/badge/Stack_Overflow-05060D?style=for-the-badge&logo=stack-overflow&logoColor=FFC75F&labelColor=0A0E1A)](https://stackoverflow.com/users/29462529)
-[![Email](https://img.shields.io/badge/Email-05060D?style=for-the-badge&logo=gmail&logoColor=FFC75F&labelColor=0A0E1A)](mailto:surajitsadhukhan870@gmail.com)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-05060D?style=for-the-badge&logo=buy-me-a-coffee&logoColor=FFDD00&labelColor=0A0E1A)](https://buymeacoffee.com/surajitsadu)
-
-</div>
-
-<div align="center">
-
-<sub>◈ Forged in the sanctum ◈ · <img src="https://komarev.com/ghpvc/?username=Suro026&style=flat-square&color=FFC75F&label=profile+views" alt="profile views" /></sub>
-
-</div>
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=Suro026&style=flat-square&color=8EA2FF&label=profile+views" alt="Profile views" />
+</p>
